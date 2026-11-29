@@ -24,7 +24,7 @@ if "key" in map:
 graph = defaultdict(list)
 graph["a"].append("b")
 
-# frequency ma[p] for counting frequency of characters in a string
+# frequency map for counting frequency of characters in a string
 freq = defaultdict(int)
 freq["x"] += 1
 
@@ -36,3 +36,6 @@ freq["z"] # returns 0 for characters not in the string
 
 city_list = [('TX', 'Austin')]
 cities_by_state = defaultdict()
+
+groups = defaultdict(list)
+groups["color"].append("red")
