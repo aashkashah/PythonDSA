@@ -1,4 +1,7 @@
 
+from collections import defaultdict
+
+
 class DataManipulationPractice:
     
     def __init__(self):
@@ -148,6 +151,15 @@ class Levels:
             {"route": "ANC-SEA", "delay": 45},
         ]
         
+        self.people = [("Ravi", "economy"), ("Tom", "first"), ("Mia", "economy")]
+        
+        self.records = [
+            "AS101,SEA,LAX,on_time",
+            "AS202,SEA,PDX,delayed",
+            "AS303,PDX,SEA,cancelled",
+        ]
+        
+        self.delays = [("AS505", 40), ("AS202", 25), ("AS101", 40), ("AS606", 0)]
     
     # Total revenue
     def level_1_total_revenue(self):
@@ -252,7 +264,6 @@ class Levels:
         worst_route = ""
         worst_delay = -1
         
-        flights: dict[str, int] = {}
         route_counts = {}
         
         for flight in self.flights:
@@ -260,7 +271,7 @@ class Levels:
             delay = flight["delay"]
             
             if delay > 15:
-                if route not in flights:
+                if route not in route_counts:
                     route_counts[route] = 1
                 else:
                     route_counts[route] = route_counts[route] + int(delay)
@@ -272,3 +283,78 @@ class Levels:
                 worst_route = route
                 
         return worst_route
+    
+    # Group by class
+    def level_4_group_by_class(self):
+        """
+        Write group_by_class(people) that returns a dict of class → list of names.
+        Expected: {'economy': ['Ravi', 'Mia'], 'first': ['Tom']}
+        """
+        
+        group_class : defaultdict[str, list[str]] = defaultdict(list)
+        
+        for name, cl in self.people:
+            group_class[cl].append(name)
+            
+        return dict(group_class)
+            
+    # Problem flights
+    def level_5_problem_flights(self) -> list[str]:
+        """
+        Write problem_flights(records) that returns the flight numbers whose status is not on_time.
+        Hint: "a,b,c".split(",") gives you ["a", "b", "c"].
+        Expected: ['AS202', 'AS303']
+        """
+        result = []
+        
+        for record in self.records:
+            flight, _, _, status = record.split(",")
+            
+            if status != "on_time":
+                result.append(flight)
+        
+        return result
+        
+    # Unique airports
+    def level_5_unique_airports(self) -> list[str]:
+        """
+        Write unique_airports(records) that returns a sorted list of every airport code that appears as an origin or a destination, with no repeats.
+        Expected: ['LAX', 'PDX', 'SEA']
+        """
+        
+        result = set()
+        
+        for record in self.records:
+            _, src, dest, _  = record.split(",")
+            
+            result.add(src)
+            result.add(dest)
+            
+        return sorted(result)
+    
+    # Sort by delay, then by flight
+    def level_6_sort_delays(self):
+        """
+        Write sort_delays(delays) that sorts by delay from highest to lowest. When two delays tie, sort those flights alphabetically by flight number.
+        Expected: [('AS101', 40), ('AS505', 40), ('AS202', 25), ('AS606', 0)]
+        """
+        
+        result = sorted(self.delays, key=lambda x: (-x[1], x[0]))
+        
+        return result
+        
+    def level_6_top_n_delays(self, n: int):
+        """
+        Using sort_delays from K, write top_n_delays(delays, n) that returns the flight numbers of the n worst delays.
+        Expected: top_n_delays(delays, 2) → ['AS101', 'AS505']
+        """
+        
+        sorted_delays = self.level_6_sort_delays()
+        
+        result= []
+        
+        for flight,_ in sorted_delays[:n]:
+            result.append(flight)
+        
+        return result
+  
