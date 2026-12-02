@@ -160,6 +160,11 @@ class Levels:
         ]
         
         self.delays = [("AS505", 40), ("AS202", 25), ("AS101", 40), ("AS606", 0)]
+
+        self.loyalty = {
+            "Priya": {"miles": 52000, "tier": "gold"},
+            "Sam":   {"miles": 8000,  "tier": "basic"},
+        }
     
     # Total revenue
     def level_1_total_revenue(self):
@@ -358,3 +363,89 @@ class Levels:
         
         return result
   
+    def level_7_unique_in_order(self, items: list[str]):
+        """
+        Write unique_in_order(items) that removes duplicates but keeps the first appearance of each item in its original position. Don't use sorted, since it would change the order.
+        Expected: unique_in_order(["SEA", "LAX", "SEA", "PDX", "LAX"]) → ['SEA', 'LAX', 'PDX']
+        """
+        
+        seen : set[str] = set()
+        result = []
+        
+        for airport in items:
+            if airport not in seen:
+                result.append(airport)
+                seen.add(airport)
+        
+        return result
+    
+    def level_7_add_miles(self, name, miles):
+        """
+        Adds miles to a member and returns their new total. If the member isn't in the dictionary yet, create them with tier "basic".
+        Expected:
+        add_miles(loyalty, "Sam", 2000) → 10000
+        add_miles(loyalty, "Zed", 500) → 500
+        """
+        if name not in self.loyalty:
+            self.loyalty[name] = {"miles":0, "tier": "basic"}
+        
+        self.loyalty[name]["miles"] += miles
+        tier: str = self.loyalty[name]["tier"]
+        
+        return tier
+     
+class WarmUp:
+    
+    def __init__(self) -> None:
+        self.scores = [("Ana", 88), ("Ben", 92), ("Cy", 88), ("Dee", 70)]    
+        self.routes = ["SEA-LAX", "SEA-PDX", "LAX-SEA"]
+        self.rows = [["AS1", "12"], ["AS2", "x"], ["AS3", "30"]]
+        
+    def highest_scorers(self):
+        """Returns the names with the highest score, in input order."""
+        
+        highest_score = float("-inf")
+        
+        for name, score in self.scores:
+            highest_score = max(highest_score, score)
+        
+        result = []
+        
+        for name,score in self.scores:
+            if score >= highest_score:
+                result.append(name)
+        
+        return result
+    
+    def departures_per_airport(self):
+        """Counts how many routes start at each origin."""
+        origin_count= {}
+        
+        for route in self.routes:
+            src , _ = route.split("-")
+            origin_count[src] = origin_count.get(src, 0) + 1
+        
+        return origin_count
+    
+    def total_delay_over(self, minimum):
+        """Adds the delays that are at least minimum. Skip any row whose delay isn't a valid number."""
+        
+        result = 0
+        for _, val in self.rows:
+            if not val.isdigit():
+                continue
+            delay = int(val)
+            if delay < minimum:
+                continue
+            
+            result += delay
+        
+        return result
+        
+            
+        
+        
+        
+        
+        
+        
